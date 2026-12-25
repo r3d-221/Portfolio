@@ -1,0 +1,165 @@
+/* ---------- Header and navigation --------------------------------------- */
+
+.site-header {
+  position: relative;
+  z-index: 50;
+  padding-block: var(--space-2);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+  min-height: 3rem;
+}
+
+.logo {
+  position: relative;
+  z-index: 60;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.nav-toggle {
+  position: relative;
+  z-index: 60; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 44px; 
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.site-nav {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  background: var(--bg-dark);
+}
+
+.site-nav.is-open {
+  display: flex;
+}
+
+.site-nav a {
+  font-size: 1.5rem;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a[aria-current="page"] {
+  border-bottom-color: var(--accent);
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .header-inner {
+    justify-content: center;
+  }
+
+  .logo,
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-3);
+    background: none;
+  }
+
+  .site-nav a {
+    font-size: 1.0625rem;
+    color: var(--text);
+    transition: color var(--transition);
+  }
+
+  .site-nav a:hover {
+    color: var(--accent);
+  }
+}
+
+
+/* ---------- Buttons ------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 2rem;
+  font-weight: 500;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  transition: background var(--transition);
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+}
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--text);
+  transition: color var(--transition);
+}
+
+.btn-link:hover {
+  color: var(--accent);
+}
+
+
+/* ---------- Dashed divider ------------------------------ */
+
+.divider {
+  width: min(100%, 22rem);
+  height: 1px;
+  background-image: linear-gradient(
+    to right,
+    var(--line) 0 6%,     transparent 6% 10%,
+    var(--line) 10% 22%,  transparent 22% 26%,
+    var(--line) 26% 74%,  transparent 74% 78%,
+    var(--line) 78% 90%,  transparent 90% 94%,
+    var(--line) 94% 100%
+  );
+}
