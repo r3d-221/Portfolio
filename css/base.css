@@ -1,46 +1,52 @@
 /* ==========================================================================
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap">
+   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
    ========================================================================== */
 
 
 /* ---------- Variables ------------------------------------------------- */
 
 :root {
+  /* Colors */
   --bg-dark: #101010;
   --bg-brown: #3f251a;
   --surface: #111111;
   --surface-raised: #1f1f1f;
   --text: #f0ece8;
   --text-muted: #b9afa7;
-  --accent: #ff7a3d; 
+  --accent: #ff7a3d;
   --accent-hover: #ff8d57;
   --on-accent: #111111;
   --line: rgba(240, 236, 232, 0.85);
   --error: #e5484d;
 
+  /* Font */
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  /* sizes */
+  /* Type scale */
   --fs-body: 1rem; /* 16px */
   --fs-small: 0.875rem; /* 14px */
   --fs-h3: clamp(1.25rem, 2vw, 1.5rem); /* card titles */
   --fs-h2: clamp(1.75rem, 3vw, 2.25rem); /* section headings */
   --fs-h1: clamp(2.5rem, 6vw, 4.25rem); /* page titles and hero */
 
-  --space-1: 0.5rem; 
+  /* Spacing scale */
+  --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 2rem;
-  --space-4: 4rem; 
+  --space-4: 4rem;
   --space-5: 6rem;
 
+  /* Shape */
   --radius: 12px;
   --radius-sm: 8px;
 
+  /* Layout */
   --page-width: 1200px;
-  --page-padding: clamp(1.25rem, 6vw, 5rem);
+  --page-padding: clamp(1rem, 4vw, 5rem);
 
+  /* Motion */
   --transition: 0.2s ease;
 }
 
@@ -185,6 +191,7 @@ small {
   border: 0;
 }
 
+/* "Skip to content" <a class="skip-link" href="#main">Skip to content</a> */
 .skip-link {
   position: absolute;
   top: var(--space-1);
@@ -203,7 +210,7 @@ small {
 }
 
 
-/* -------------------- Corner marks -------------------------------- */
+/* ---------- Corner marks ---------------------------------------------- */
 
 body::before,
 body::after {
@@ -214,10 +221,10 @@ body::after {
   pointer-events: none;
   background-image: linear-gradient(
     to bottom,
-    var(--line) 0 8px, transparent 8px 16px,
-    var(--line) 16px 24px, transparent 24px 32px,
-    var(--line) 32px 110px, transparent 110px 118px,
-    var(--line) 118px 126px, transparent 126px 134px,
+    var(--line) 0 8px,        transparent 8px 16px,
+    var(--line) 16px 24px,    transparent 24px 32px,
+    var(--line) 32px 110px,   transparent 110px 118px,
+    var(--line) 118px 126px,  transparent 126px 134px,
     var(--line) 134px 142px
   );
 }
@@ -243,6 +250,7 @@ body::after {
     right: 8px;
   }
 }
+
 
 /* ---------- Accessibility -------------------------------------------- */
 

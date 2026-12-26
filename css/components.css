@@ -24,15 +24,16 @@
   font-weight: 500;
 }
 
+/* Hamburger button (phones) */
 .nav-toggle {
   position: relative;
-  z-index: 60; 
+  z-index: 60;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  width: 44px; 
+  width: 44px;
   height: 44px;
   padding: 0;
   background: none;
@@ -79,6 +80,7 @@
   border-bottom: 2px solid transparent;
 }
 
+/* Current page: orange underline */
 .site-nav a[aria-current="page"] {
   border-bottom-color: var(--accent);
 }
@@ -149,7 +151,7 @@ body.menu-open {
 }
 
 
-/* ---------- Dashed divider ------------------------------ */
+/* ---------- Dashed divider (under headings) ------------------------------ */
 
 .divider {
   width: min(100%, 22rem);
@@ -162,4 +164,76 @@ body.menu-open {
     var(--line) 78% 90%,  transparent 90% 94%,
     var(--line) 94% 100%
   );
+}
+
+
+/* ---------- Page headings ------------------------------------------------ */
+
+.section-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.section-sub {
+  font-size: 1.125rem;
+}
+
+
+/* ---------- Cards -------------------------------------------------------- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-2) var(--space-2);
+  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  transition: border-color var(--transition);
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+.card-title {
+  font-size: var(--fs-h3);
+  font-weight: 400;
+}
+
+.card p {
+  font-size: var(--fs-body);
+}
+
+.card-icon {
+  width: 64px;
+  height: 64px;
+  background: var(--accent);
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.card-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: auto;
+  padding-inline: var(--space-2);
+  font-size: var(--fs-small);
+  color: var(--text);
+  background: var(--surface-raised);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition);
+}
+
+.card-btn:hover {
+  color: var(--accent);
 }

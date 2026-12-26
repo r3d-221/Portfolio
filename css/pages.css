@@ -43,15 +43,27 @@
 }
 
 .hero-text {
+  --gap-greeting: 1rem;
+  --gap-divider: 1.5rem;
+  --gap-buttons: 2rem;
+
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-2);
+}
+
+.hero-text h1 {
+  text-wrap: balance;
 }
 
 .hero-greeting {
+  margin-bottom: var(--gap-greeting);
   font-size: 1.125rem;
   color: var(--text);
+}
+
+.hero-text .divider {
+  margin-block: var(--gap-divider);
 }
 
 .hero-tagline {
@@ -64,7 +76,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-3);
-  margin-top: var(--space-1);
+  margin-top: var(--gap-buttons);
 }
 
 @media (min-width: 768px) {
@@ -76,6 +88,10 @@
   }
 
   .hero-text {
+    --gap-greeting: 1.5rem;
+    --gap-divider: 2.25rem;
+    --gap-buttons: 3rem;
+
     flex: 1 1 45%;
   }
 
@@ -89,5 +105,73 @@
   .hero-greeting,
   .hero-tagline {
     font-size: 1.25rem;
+  }
+}
+
+
+/* ---------- SKILLS ------------------------------------------------------- */
+
+.skills-section {
+  padding-block: var(--space-3) var(--space-4);
+}
+
+.core-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+.core-grid .card {
+  align-items: center;
+  text-align: center;
+}
+
+.core-grid .card p {
+  margin-bottom: var(--space-2);
+}
+
+.core-grid .card-btn {
+  width: 100%;
+}
+
+.more-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+.more-grid .card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--space-2);
+  row-gap: var(--space-2);
+  padding: var(--space-2);
+}
+
+.more-grid .card-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.more-grid .card p {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 600px) {
+  .core-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .more-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .core-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
