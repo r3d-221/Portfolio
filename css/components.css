@@ -24,7 +24,6 @@
   font-weight: 500;
 }
 
-/* Hamburger button (phones) */
 .nav-toggle {
   position: relative;
   z-index: 60;
@@ -80,7 +79,6 @@
   border-bottom: 2px solid transparent;
 }
 
-/* Current page: orange underline */
 .site-nav a[aria-current="page"] {
   border-bottom-color: var(--accent);
 }
@@ -167,7 +165,7 @@ body.menu-open {
 }
 
 
-/* ---------- Page headings ------------------------------------------------ */
+/* ---------- Page headings ----------- */
 
 .section-title {
   font-size: clamp(2rem, 5vw, 3.5rem);
@@ -236,4 +234,21 @@ body.menu-open {
 
 .card-btn:hover {
   color: var(--accent);
+}
+
+
+/* ---------- Tags ---------------- */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.tag {
+  padding: 0.25rem 0.875rem;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  background: var(--surface-raised);
+  border-radius: 999px;
 }
